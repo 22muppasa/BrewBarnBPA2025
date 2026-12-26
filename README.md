@@ -1,6 +1,10 @@
 # The Brew Barn — BPA 2025
 
-The Brew Barn is a responsive storefront mockup built for BPA. It uses React, TypeScript and Vite to present the brand and explore a shopping experience.
+A responsive coffee storefront concept built for BPA. Start with seasonal drinks, explore the menu, then follow the cart or rewards path.
+
+[View the storefront](https://thebrewbarn.netlify.app/) · [Menu](src/pages/Menu.tsx) · [Cart](src/pages/Cart.tsx) · [Rewards](src/pages/Rewards.tsx)
+
+![Brew Barn storefront with menu and rewards navigation](storefront.jpg)
 
 ## What’s in the project
 

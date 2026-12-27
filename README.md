@@ -8,7 +8,7 @@ A BPA 2025 coffee shop concept built in React and TypeScript. Try a large pepper
 
 ## Why the menu is local
 
-The original storefront relied on a database. A disconnected service could leave visitors with filters and an empty product grid. This version ships [nine sample products](src/catalog.ts) and their pictures with the site. Browsing requires no account or backend. Older Supabase pages remain in the repository for reference, outside the [active application](src/App.tsx).
+The original storefront relied on a database. A disconnected service could leave visitors with filters and an empty product grid. This version ships [nine sample products](src/catalog.ts) and their pictures with the site. Browsing requires no account or backend. The [active application](src/App.tsx) has no database client. Older pages under `src/pages` are historical references excluded from the build. Their dependencies are no longer installed. The [original competition revision](https://github.com/22muppasa/BrewBarnBPA2025/tree/6e167c2) preserves the earlier implementation.
 
 - Category and ingredient filters work together. An empty search result offers a reset.
 - The product dialog uses native keyboard handling. Escape closes it and returns focus to the selected item.

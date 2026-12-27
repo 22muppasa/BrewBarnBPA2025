@@ -43,6 +43,7 @@ nav a[aria-current] {text-decoration:underline;text-decoration-color:var(--red);
 .hero {
   min-height:clamp(430px,77svh,840px);
   background:linear-gradient(#1a0c0770,#1a0c079c),url('/coffee/table.jpeg') center/cover;
+  background-color:#47251b;
   display:grid;place-items:center;text-align:center;padding:55px 4%;color:white
 }
 .hero h1 {font-size:clamp(44px,9.2vw,128px);text-shadow:0 2px 24px #16090177}

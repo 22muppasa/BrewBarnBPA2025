@@ -9,6 +9,7 @@ def exercise(page, base, width):
     assert page.evaluate("document.documentElement.scrollWidth") == width
     page.get_by_role("link", name="Explore Menu").click()
     expect(page.locator("article")).to_have_count(9)
+    page.wait_for_function("Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)", timeout=25000)
     assert page.evaluate("document.documentElement.scrollWidth") == width
     page.get_by_role("button", name="Coffee", exact=True).click()
     expect(page.locator("article")).to_have_count(4)

@@ -1,41 +1,36 @@
-# The Brew Barn
+# The Brew Barn — BPA 2025
 
-[Visit the storefront](https://thebrewbarn.netlify.app/) · [Open the menu](https://thebrewbarn.netlify.app/menu) · [Browser checks](check_store.py)
+A responsive coffee storefront concept built for BPA. Start with seasonal drinks, explore the menu, then follow the cart or rewards path.
 
-A BPA 2025 coffee shop concept built in React and TypeScript. Try a large peppermint mocha with oat milk, add a second drink with different options and refresh the cart. Each combination keeps its own quantity and price.
+[View the storefront](https://thebrewbarn.netlify.app/) · [Menu](src/pages/Menu.tsx) · [Cart](src/pages/Cart.tsx) · [Rewards](src/pages/Rewards.tsx)
 
-[![Nine-item demo menu with winter drinks](menu.jpg)](https://thebrewbarn.netlify.app/menu)
+![Brew Barn storefront with menu and rewards navigation](storefront.jpg)
 
-## Why the menu is local
+## What’s in the project
 
-The original storefront relied on a database. A disconnected service could leave visitors with filters and an empty product grid. This version ships [nine sample products](src/catalog.ts) and their pictures with the site. Browsing requires no account or backend. The [active application](src/App.tsx) has no database client. Older pages under `src/pages` are historical references excluded from the build. Their dependencies are no longer installed. The [original competition revision](https://github.com/22muppasa/BrewBarnBPA2025/tree/6e167c2) preserves the earlier implementation.
+The source includes pages for the menu, cart, sign-in, onboarding, profile and rewards. The interface also uses animations and responsive layouts.
 
-- Category and ingredient filters work together. An empty search result offers a reset.
-- The product dialog uses native keyboard handling. Escape closes it and returns focus to the selected item.
-- Prices use integer cents. The browser stores only identifiers, options and quantities. The cart checks stored rows and recomputes totals from the catalog. Blocked storage falls back to an in-memory cart.
-- The [sample rewards card](https://thebrewbarn.netlify.app/rewards) resets on reload. The demo accepts no payments, orders, sign-ins or personal information.
-- [Netlify routing](public/_redirects) serves the React app on a direct visit or refresh. Old account links lead to the rewards preview.
+## Stack
 
-## Local preview
+React and TypeScript, Vite, Tailwind CSS and Supabase.
 
-Use Node.js 22 and npm from the repository root.
+## Run locally
 
-```sh
-npm ci --ignore-scripts
-npx tsc -p tsconfig.store.json
-npx eslint src/App.tsx src/main.tsx src/catalog.ts
-npm run build
-npm run preview -- --host 127.0.0.1 --port 4179 --strictPort
+Install Node.js and npm, then clone the repository and start the development server:
+
+```bash
+git clone https://github.com/22muppasa/BrewBarnBPA2025.git
+cd BrewBarnBPA2025
+npm install
+npm run dev
 ```
 
-With Chrome and Python installed, run the checks in another terminal.
+Open the local URL printed by Vite.
 
-```sh
-python -m pip install playwright
-python check_store.py
-python check_store.py https://thebrewbarn.netlify.app
-```
+## Other commands
 
-The [workflow](.github/workflows/store.yml) exercises the local production build at five widths from 320 to 1366 px. The live version additionally checks hosting behavior on direct visits. Neither run contacts a payment service.
+`npm run build` builds the site; `npm run lint` runs ESLint; `npm run preview` previews a production build.
 
-[![The Brew Barn homepage](storefront.jpg)](https://thebrewbarn.netlify.app/)
+## Backend note
+
+The generated Supabase client points to an existing project. Backend-dependent features depend on that project’s configuration. Review `src/integrations/supabase/client.ts` and `supabase/` before connecting a different backend or data.

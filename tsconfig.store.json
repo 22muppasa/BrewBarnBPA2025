@@ -1,5 +1,0 @@
-{
-  "extends": "./tsconfig.app.json",
-  "compilerOptions": { "strict": true },
-  "include": ["src/main.tsx", "src/vite-env.d.ts"]
-}
